@@ -7,7 +7,7 @@
 </head>
 <body>
      <div>
-       <form>
+       <form id="personalForm">
        <h2> Personal Info </h2>
         <p>update your personal details</p>  
         <br>
@@ -47,9 +47,62 @@
             <label for="address">Address:</label><br><br>
             <textarea id="address" name="address" placeholder="Enter your address" rows="5" cols="50" required></textarea><br><br> 
             <button type="submit" >Submit</button>
-            <button type="reset" onclick="confirm('form reset!')">Reset</button>
+            <button type="reset" onclick="alert('form reset!')">Reset</button>
          </div>
         </form>
+        <div id="resultSection" style="display:none;">
+    <h3>Submitted Data</h3>
+
+    <table border="1" id="dataTable">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Age</th>
+                <th>Phone</th>
+                <th>Gender</th>
+                <th>Country</th>
+                <th>Tech Stack</th>
+                <th>Address</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
      </div>
+     <script>
+document.getElementById("personalForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    document.getElementById("resultSection").style.display = "block";
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const age = document.getElementById("age").value;
+    const phone = document.getElementById("phone").value;
+    const gender = document.getElementById("gender").value;
+    const country = document.getElementById("country").value;
+    const address = document.getElementById("address").value;
+
+    const techStack = [...document.querySelectorAll(
+        'input[name="tech-stack"]:checked'
+    )]
+    .map(item => item.value)
+    .join(", ");
+
+    document.querySelector("#dataTable tbody").innerHTML = `
+        <tr>
+            <td>${name}</td>
+            <td>${email}</td>
+            <td>${age}</td>
+            <td>${phone}</td>
+            <td>${gender}</td>
+            <td>${country}</td>
+            <td>${techStack}</td>
+            <td>${address}</td>
+        </tr>
+    `;
+});
+</script>
 </body>
 </html>
